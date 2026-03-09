@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: dds-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PUBMED_EMAIL
+        sync: false
+      - key: USE_MOCK_VISION
+        value: true
+    healthCheckPath: /health
