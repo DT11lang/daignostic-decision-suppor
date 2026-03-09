@@ -1,0 +1,102 @@
+[
+  {
+    "id": "vignette_001",
+    "age": 64, "sex": "M",
+    "chief_complaint": "Sudden onset right-sided chest pain and dyspnea",
+    "hpi": "64M with no significant PMH presenting with sudden pleuritic right chest pain and dyspnea at rest. No trauma. Smoker 30 pack-years.",
+    "vitals": {"BP": "110/70", "HR": 118, "RR": 24, "SpO2": 91},
+    "labs": {"D_dimer": 300, "troponin": 0.01},
+    "meds": [],
+    "expected_dx": "Spontaneous Pneumothorax"
+  },
+  {
+    "id": "vignette_002",
+    "age": 72, "sex": "F",
+    "chief_complaint": "Progressive dyspnea and bilateral leg oedema",
+    "hpi": "72F with known ischaemic cardiomyopathy. 3 weeks of worsening exertional dyspnea, orthopnoea, PND, bilateral pitting oedema.",
+    "vitals": {"BP": "90/60", "HR": 110, "RR": 22, "SpO2": 88},
+    "labs": {"BNP": 1800, "creatinine": 1.9},
+    "meds": ["furosemide", "carvedilol", "lisinopril"],
+    "expected_dx": "Acute decompensated heart failure / pulmonary oedema"
+  },
+  {
+    "id": "vignette_003",
+    "age": 45, "sex": "M",
+    "chief_complaint": "Fever, productive cough, right lower chest pain",
+    "hpi": "45M returning from Southeast Asia 10 days ago. Fever 39.2°C, productive cough with rusty sputum, right lower chest pain.",
+    "vitals": {"BP": "118/76", "HR": 102, "RR": 20, "SpO2": 94},
+    "labs": {"WBC": 18.4, "CRP": 210, "procalcitonin": 2.1},
+    "meds": [],
+    "expected_dx": "Community-acquired pneumonia (right lower lobe)"
+  },
+  {
+    "id": "vignette_004",
+    "age": 58, "sex": "F",
+    "chief_complaint": "Acute dyspnoea, pleuritic pain, recent long-haul flight",
+    "hpi": "58F 3 days post 14-hour flight. Sudden dyspnea, right-sided pleuritic pain. History of DVT 2 years ago.",
+    "vitals": {"BP": "100/65", "HR": 124, "RR": 26, "SpO2": 89},
+    "labs": {"D_dimer": 3400, "troponin": 0.08, "BNP": 420},
+    "meds": ["combined OCP"],
+    "expected_dx": "Pulmonary embolism"
+  },
+  {
+    "id": "vignette_005",
+    "age": 38, "sex": "M",
+    "chief_complaint": "Chronic cough, haemoptysis, night sweats, weight loss",
+    "hpi": "38M immigrant, 4-month history of productive cough with blood-streaked sputum, drenching night sweats, 8 kg weight loss. HIV negative.",
+    "vitals": {"BP": "122/78", "HR": 96, "RR": 18, "SpO2": 95},
+    "labs": {"ESR": 90, "CRP": 55},
+    "meds": [],
+    "expected_dx": "Pulmonary tuberculosis"
+  },
+  {
+    "id": "vignette_006",
+    "age": 67, "sex": "M",
+    "chief_complaint": "Incidental hilar mass on pre-op CXR",
+    "hpi": "67M 50 pack-year smoker presenting for pre-op assessment. Incidental right hilar mass on CXR. Mild exertional dyspnoea for 3 months.",
+    "vitals": {"BP": "138/84", "HR": 78, "RR": 16, "SpO2": 97},
+    "labs": {},
+    "meds": ["amlodipine"],
+    "expected_dx": "Lung malignancy / bronchogenic carcinoma"
+  },
+  {
+    "id": "vignette_007",
+    "age": 29, "sex": "F",
+    "chief_complaint": "Acute dyspnoea and bilateral infiltrates post-transfusion",
+    "hpi": "29F with sickle cell disease, 2 hours after red cell transfusion develops acute severe dyspnoea, fever, bilateral chest infiltrates.",
+    "vitals": {"BP": "88/54", "HR": 136, "RR": 32, "SpO2": 82},
+    "labs": {"WBC": 14.2, "platelets": 88},
+    "meds": ["hydroxycarbamide"],
+    "expected_dx": "Transfusion-related acute lung injury (TRALI)"
+  },
+  {
+    "id": "vignette_008",
+    "age": 52, "sex": "M",
+    "chief_complaint": "Gradually worsening dyspnoea over 6 months, dry cough",
+    "hpi": "52M asbestos worker for 20 years. Progressive exertional dyspnoea, dry cough, bilateral basal crackles on auscultation.",
+    "vitals": {"BP": "128/80", "HR": 88, "RR": 18, "SpO2": 92},
+    "labs": {},
+    "meds": [],
+    "expected_dx": "Asbestosis / interstitial lung disease"
+  },
+  {
+    "id": "vignette_009",
+    "age": 80, "sex": "F",
+    "chief_complaint": "Confusion, fever, aspiration event",
+    "hpi": "80F with advanced dementia and dysphagia witnessed aspirating food yesterday. Now febrile with right lower lobe infiltrate and decreased consciousness.",
+    "vitals": {"BP": "100/60", "HR": 112, "RR": 24, "SpO2": 90},
+    "labs": {"WBC": 22.1, "CRP": 380},
+    "meds": ["donepezil", "aspirin"],
+    "expected_dx": "Aspiration pneumonia"
+  },
+  {
+    "id": "vignette_010",
+    "age": 35, "sex": "M",
+    "chief_complaint": "Acute chest trauma, fall from height",
+    "hpi": "35M construction worker fell 4 metres. Immediate chest wall pain, dyspnoea, tracheal deviation to the left on exam.",
+    "vitals": {"BP": "88/50", "HR": 148, "RR": 30, "SpO2": 82},
+    "labs": {},
+    "meds": [],
+    "expected_dx": "Tension pneumothorax"
+  }
+]

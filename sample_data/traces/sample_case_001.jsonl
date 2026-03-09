@@ -1,0 +1,5 @@
+{"agent": "VisionAgent", "timestamp": 1741200000.0, "findings": {"Pneumothorax": {"prob": 0.91, "laterality": "right", "size": "large", "overlay_id": "ovl_a1b2c3"}, "Effusion": {"prob": 0.45, "laterality": "bilateral", "size": "moderate", "overlay_id": "ovl_d4e5f6"}}, "raw_probabilities": {"Atelectasis": 0.12, "Cardiomegaly": 0.08, "Effusion": 0.45, "Pneumothorax": 0.91}, "overlays": [{"overlay_id": "ovl_a1b2c3", "type": "bbox", "label": "Pneumothorax", "coords": [0.55, 0.05, 0.40, 0.55], "confidence": 0.91}], "latency_s": 2.31, "model": "densenet121-res224-all"}
+{"agent": "RetrievalAgent", "timestamp": 1741200002.4, "snippets_count": 8, "total_fetched": 42, "latency_s": 14.2, "snippet_ids": ["38291001", "34102938", "37489201", "32019384", "35612938", "36129384", "31029384", "34920193"]}
+{"agent": "DiagnosisAgent", "timestamp": 1741200016.9, "differentials_count": 4, "latency_s": 3.8}
+{"agent": "CitationVerifier", "timestamp": 1741200021.0, "passed": true, "issues": [], "groundedness_note": null}
+{"agent": "SafetyAgent", "timestamp": 1741200021.1, "passed": true, "warnings": [], "disclaimer": "RESEARCH / EDUCATION ONLY — Not a medical device."}

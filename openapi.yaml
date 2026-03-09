@@ -1,0 +1,255 @@
+openapi: 3.1.0
+info:
+  title: Ve-Lyra DDS API
+  description: |
+    Agentic Diagnostic Decision Support for Chest X-rays.
+    **NOT a medical device. For research and education only.**
+  version: 0.1.0
+  contact:
+    name: Ve-Lyra Labs
+    url: https://ve-lyra.com
+
+servers:
+  - url: http://localhost:8000
+    description: Local development
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /analyze-case:
+    post:
+      summary: Analyse a clinical case with CXR
+      operationId: analyzeCase
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                case_id:
+                  type: string
+                  example: case_20250307_001
+                age:
+                  type: integer
+                  example: 64
+                sex:
+                  type: string
+                  enum: [M, F, Other]
+                chief_complaint:
+                  type: string
+                  example: Acute dyspnea and chest pain
+                hpi:
+                  type: string
+                pmh:
+                  type: string
+                meds:
+                  type: string
+                  description: Comma-separated medication list
+                allergies:
+                  type: string
+                bp:
+                  type: string
+                  example: "120/80"
+                hr:
+                  type: integer
+                rr:
+                  type: integer
+                spo2:
+                  type: number
+                temp:
+                  type: number
+                labs_json:
+                  type: string
+                  description: JSON string of lab values
+                  example: '{"D_dimer": 1200, "troponin": 0.03}'
+                recency_years:
+                  type: integer
+                  default: 5
+                max_citations:
+                  type: integer
+                  default: 8
+                image:
+                  type: string
+                  format: binary
+                  description: CXR image (PNG/JPEG/DICOM)
+      responses:
+        '200':
+          description: DDS Report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DDSReport'
+        '400':
+          description: Invalid input
+        '413':
+          description: Image too large
+        '500':
+          description: Internal server error
+
+  /export-pdf:
+    post:
+      summary: Export report as PDF
+      operationId: exportPdf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DDSReport'
+      responses:
+        '200':
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /admin/seed-index:
+    post:
+      summary: Seed RAG index with PubMed abstracts
+      operationId: seedIndex
+      responses:
+        '200':
+          description: Seeding started
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        version:
+          type: string
+
+    PathologyFinding:
+      type: object
+      properties:
+        prob:
+          type: number
+          minimum: 0
+          maximum: 1
+        laterality:
+          type: string
+        size:
+          type: string
+        overlay_id:
+          type: string
+
+    ImagingFindings:
+      type: object
+      properties:
+        findings:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/PathologyFinding'
+        raw_probabilities:
+          type: object
+          additionalProperties:
+            type: number
+
+    Overlay:
+      type: object
+      properties:
+        overlay_id:
+          type: string
+        type:
+          type: string
+          enum: [bbox, mask]
+        label:
+          type: string
+        coords:
+          type: array
+          items:
+            type: number
+          description: Normalised [x, y, w, h]
+        confidence:
+          type: number
+
+    Citation:
+      type: object
+      properties:
+        id:
+          type: string
+        pmid:
+          type: string
+        doi:
+          type: string
+        title:
+          type: string
+        authors:
+          type: string
+        year:
+          type: integer
+        source:
+          type: string
+        study_type:
+          type: string
+        quote:
+          type: string
+        url:
+          type: string
+
+    Differential:
+      type: object
+      properties:
+        rank:
+          type: integer
+        dx:
+          type: string
+        icd10:
+          type: string
+        rationale:
+          type: string
+        support:
+          type: array
+          items:
+            type: string
+
+    DDSReport:
+      type: object
+      properties:
+        case_id:
+          type: string
+        imaging_findings:
+          $ref: '#/components/schemas/ImagingFindings'
+        differentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Differential'
+        red_flags:
+          type: array
+          items:
+            type: string
+        next_steps:
+          type: array
+          items:
+            type: string
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        overlays:
+          type: array
+          items:
+            $ref: '#/components/schemas/Overlay'
+        groundedness_note:
+          type: string
+        disclaimer:
+          type: string
+        agent_traces:
+          type: array
+          items:
+            type: object
